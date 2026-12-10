@@ -1,0 +1,14 @@
+# The Cyber CTF launcher's file for this lab (runtime CLOUD): what it needs beside the Terraform
+# module in this folder, which is AWSGoat's module 1 (upstream, unchanged; see UPSTREAM.md).
+provider: aws
+# A t3.micro instance and its public IPv4 address, and two DynamoDB tables at 2 read and 2 write
+# capacity units each; API Gateway, Lambda and S3 are billed per request and stay in cents.
+hourly_usd: 0.02
+outputs:
+  app: app_url
+checks:
+  - http: "{{ outputs.app }}"
+message: |
+  The blog answers at {{ outputs.app }}.
+  Start as an outsider: register, look around, and find your way from the web application into
+  the AWS account. Walkthrough: app/attack-manuals/module-1/.
